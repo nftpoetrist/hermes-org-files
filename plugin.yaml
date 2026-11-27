@@ -1,0 +1,32 @@
+name: org-files
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+description: Search and read your Org mode files and see their agenda (SCHEDULED, DEADLINE, appointments, repeaters) by org-agenda's default rules, read-only
+author: nftpoetrist
+license: MIT
+homepage: https://github.com/nftpoetrist/hermes-org-files
+tags: [org-mode, emacs, notes, todo, agenda, offline]
+requires_hermes: ">=0.23.4"
+provides_tools:
+  - org_files
+  - org_search
+  - org_agenda
+  - org_read
+config_schema:
+  paths:
+    type: list
+    default: []
+    description: >-
+      .org files, or folders holding them (scanned up to 8 levels deep, hidden folders and symlinks
+      skipped), to offer to the agent. Your org-agenda-files and org-directory are good choices.
+  todo_keywords:
+    type: list
+    default: []
+    description: >-
+      Your org-todo-keywords from Emacs, done ones after "|", e.g. [TODO, NEXT, WAITING, "|", DONE, CANCELLED].
+      Used for files without their own #+TODO line. Default: TODO | DONE.
+  max_chars:
+    type: int
+    default: 12000
+    description: Characters of Org text org_read returns per call (1000-100000); longer entries are read in parts.
